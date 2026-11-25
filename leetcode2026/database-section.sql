@@ -412,3 +412,49 @@ Solution 2:
 SELECT NAME, BALANCE FROM (SELECT Users.name AS NAME, SUM(Transactions.amount) AS BALANCE FROM Users 
 JOIN Transactions ON Users.account = Transactions.account
 GROUP BY Transactions.account) AS ResultTableAlias WHERE BALANCE > 10000;
+
+
+-- QUESTION 7: --
+
+Write a solution to swap all 'f' and 'm' values (i.e., change all 'f' values to 'm' and vice versa) with a single update statement and no intermediate temporary tables.
+
+Input: 
+Salary table:
++----+------+-----+--------+
+| id | name | sex | salary |
++----+------+-----+--------+
+| 1  | A    | m   | 2500   |
+| 2  | B    | f   | 1500   |
+| 3  | C    | m   | 5500   |
+| 4  | D    | f   | 500    |
++----+------+-----+--------+
+Output: 
++----+------+-----+--------+
+| id | name | sex | salary |
++----+------+-----+--------+
+| 1  | A    | f   | 2500   |
+| 2  | B    | m   | 1500   |
+| 3  | C    | f   | 5500   |
+| 4  | D    | m   | 500    |
++----+------+-----+--------+
+Explanation: 
+(1, A) and (3, C) were changed from 'm' to 'f'.
+(2, B) and (4, D) were changed from 'f' to 'm'.
+
+Solution 1:
+
+UPDATE Salary SET sex = IF(sex = 'm', 'f', 'm');
+
+/*
+This sql statement follows a simple if else logic in its query. That is:
+
+if sex = 'm':
+  sex = "f"
+else:
+  sex = "m"
+
+Imagine the placeholders:
+
+IF(condition, value_if_true, value_if_false)
+
+*/
