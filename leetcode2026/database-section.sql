@@ -501,3 +501,80 @@ SELECT user_id, MAX(time_stamp) AS last_stamp FROM Logins WHERE time_stamp LIKE 
 
 Explanation: This is a pretty straightforward query. MAX = pull latest records, LIKE with % is a trick here, GROUP BY simply groups items per user and ORDER BY DESC is self explanatory.
 This query is a simple, easy query. Just understand the basics well. Took me 2-4 mins to figure out the complete query. I thought of many other options but this is easiest, production safe query on my test db and leetcode. Do not try on real db without understanding.
+
+-- QUESTION 9 (Tricky but simple): --
+
+Write a solution to rearrange the Products table so that each row has (product_id, store, price). If a product is not available in a store, do not include a row with that product_id and store combination in the result table.
+
+Return the result table in any order.
+
+The result format is in the following example.
+
+Input: 
+Products table:
++------------+--------+--------+--------+
+| product_id | store1 | store2 | store3 |
++------------+--------+--------+--------+
+| 0          | 95     | 100    | 105    |
+| 1          | 70     | null   | 80     |
++------------+--------+--------+--------+
+Output: 
++------------+--------+-------+
+| product_id | store  | price |
++------------+--------+-------+
+| 0          | store1 | 95    |
+| 0          | store2 | 100   |
+| 0          | store3 | 105   |
+| 1          | store1 | 70    |
+| 1          | store3 | 80    |
++------------+--------+-------+
+Explanation: 
+Product 0 is available in all three stores with prices 95, 100, and 105 respectively.
+Product 1 is available in store1 with price 70 and store3 with price 80. The product is not available in store2.
+
+
+Before going to solution, understand this query below:
+
+SELECT product_id, store1 AS price FROM Products;
+
+OUTPUT:
+
+| product_id | price |
+| ---------- | ----- |
+| 0          | 95    |
+| 1          | 70    |
+
+By looking at it, you can see that all we need is one more column mentioning storeId or storeName. And more records below this, like stacking below.
+
+1. We achieve one more column and data inside that column by: 'store1' AS store (this places 'store' in rows, same goes for other two)
+
+2. To stack values together for all stores vertically, we use UNION.
+
+Stacking logic:
+
+Vertical (UNION): Adds more rows underneath using the same columns.
+Horizontal (JOIN): Adds more columns side-by-side next to existing rows.
+
+Tldr: UNION and JOIN are friends, in a way.
+  
+FINAL SOLUTION (written this way for easier understanding):
+
+# Write your MySQL query statement below
+
+SELECT product_id, 'store1' AS store, store1 AS price
+FROM Products
+WHERE store1 IS NOT NULL
+
+UNION
+
+SELECT product_id, 'store2', store2
+FROM Products
+WHERE store2 IS NOT NULL
+
+UNION
+
+SELECT product_id, 'store3', store3
+FROM Products
+WHERE store3 IS NOT NULL;
+
+/* END */
